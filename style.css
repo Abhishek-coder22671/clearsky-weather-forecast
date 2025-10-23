@@ -1,0 +1,55 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#3b82f6;
+  --text:#e6eef8;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:linear-gradient(180deg,var(--bg),#071026);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:20px;
+}
+.container{
+  width:100%;
+  max-width:900px;
+  background:rgba(255,255,255,0.03);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 6px 30px rgba(2,6,23,0.6);
+}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header h1{margin:0;font-size:20px}
+.controls{display:flex;gap:8px}
+.controls input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)}
+.controls button{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer}
+/* screen reader only */
+.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.search{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.search input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)}
+.search button{padding:10px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer}
+.units{display:flex;align-items:center;gap:4px;color:var(--text)}
+.result{display:flex;gap:18px;align-items:flex-start}
+.current{flex:1;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+.meta{display:flex;gap:12px;align-items:center}
+#temp{font-weight:700;font-size:40px}
+.meta .icon img{width:56px;height:56px;display:block}
+.forecast{width:320px}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.loading,.error{margin-top:12px;padding:10px;border-radius:8px}
+.hidden{display:none}
+.error{background:rgba(255,0,0,0.08);color:#ffd6d6}
+.loading{background:rgba(255,255,255,0.03);}
+footer{margin-top:12px;text-align:center;color:rgba(255,255,255,0.6)}
+@media (max-width:800px){
+  .result{flex-direction:column}
+  .forecast{width:100%}
+}

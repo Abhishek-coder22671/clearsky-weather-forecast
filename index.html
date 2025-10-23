@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clearsky Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Clearsky Weather Forecast</h1>
+      <div class="controls">
+        <label for="apikey" class="sr-only">OpenWeatherMap API key</label>
+        <input id="apikey" type="password" placeholder="OpenWeatherMap API key" aria-label="OpenWeatherMap API key" />
+        <button id="saveKey">Save Key</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="search">
+        <input id="query" placeholder="Enter city or 'lat,lon'" aria-label="Search location" />
+        <button id="searchBtn">Search</button>
+        <button id="geoBtn">Use My Location</button>
+        <label class="units">
+          <input type="radio" name="units" value="metric" checked /> °C
+        </label>
+        <label class="units">
+          <input type="radio" name="units" value="imperial" /> °F
+        </label>
+      </section>
+
+      <section class="provider">
+        <small>Fallback provider (optional):</small>
+        <input id="apikey2" type="password" placeholder="WeatherAPI key (optional)" aria-label="WeatherAPI key" />
+      </section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="current" role="region" aria-label="Current weather">
+          <h2 id="loc"></h2>
+          <div class="meta">
+            <div id="temp"></div>
+            <div id="desc"></div>
+            <div class="weatherIcon"><img id="weatherIcon" src="" alt="" /></div>
+          </div>
+          <div class="details">
+            <div>Humidity: <span id="humidity"></span>%</div>
+            <div>Wind: <span id="wind"></span></div>
+            <div>Pressure: <span id="pressure"></span> hPa</div>
+          </div>
+        </div>
+
+        <div class="forecast">
+          <h3>5-day Forecast</h3>
+          <div id="forecastCards" class="cards"></div>
+        </div>
+      </section>
+
+      <div id="loading" class="loading hidden">Loading…</div>
+      <div id="error" class="error hidden"></div>
+    </main>
+
+    <footer>
+      <small>Built with Clearsky JavaScript, CSS & HTML. Use your OpenWeatherMap API key.</small>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
