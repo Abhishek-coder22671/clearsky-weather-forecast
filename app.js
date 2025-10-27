@@ -1,5 +1,6 @@
 // Simple Clearsky JS Weather App using OpenWeatherMap API
 // Save your API key in the input at top and click "Save Key". Key is stored in localStorage for convenience.
+const FIXED_API_KEY = "b4f90cc1837295b0481f5d906d908e06";
 
 const DOM = {
   apikey: document.getElementById('apikey'),
@@ -53,7 +54,7 @@ function loadSavedKey(){
 }
 
 async function fetchWeatherByQuery(q){
-  const key = localStorage.getItem(LS_KEY) || DOM.apikey.value.trim();
+  const key = FIXED_API_KEY;
   if(!key) { setError('No API key set. Please enter and save your OpenWeatherMap API key.'); return; }
   clearError();
   show(DOM.loading);
